@@ -31,7 +31,6 @@ export class Authresolver {
       userId: user.userId,
       username: user.username,
       id: user.id,
-      createdAt: user.createdAt,
     });
 
     ctx.res.cookie('access_token', token, {
@@ -61,7 +60,6 @@ export class Authresolver {
       userId: user.userId,
       username: user.username,
       id: user.id,
-      createdAt: user.createdAt,
     });
 
     ctx.res.cookie('access_token', token, {
