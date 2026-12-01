@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --background: #121013;
+  --text-color: #ede6ea;
+  --border-color1: #2e2a33;
+  --border-color2: #3a353f;
+  --green: #8fb58a;
+  --red: #e05a5a;
+  --yellow: #fcad38;
+  --blue: #5b9bff;
+  --surface: #242027;
+  --surface2: #171617;
+  --surface3: #181818;
+  --foreground: #ffffff;
+}
+
+.light {
+  --background: #f6e2e9;
+  --text-color: #37353e;
+  --border-color1: #f7f2eb;
+  --border-color2: #eae2d6;
+  --green: #b8cfb3;
+  --red: #972828;
+  --yellow: #fcad38;
+  --blue: #2373f4;
+  --surface: #eeeeee;
+  --surface2: #e6e6e6;
+  --surface3: #dcdcdc;
+  --foreground: #000000;
+}
+
+.dim {
+  --background: #2b2830;
+  --text-color: #e6dfe4;
+  --border-color1: #3f3b46;
+  --border-color2: #4d4856;
+  --green: #9cc196;
+  --red: #e26d6d;
+  --yellow: #fcad38;
+  --blue: #6aa5ff;
+  --surface: #36323c;
+  --surface2: #302c36;
+  --surface3: #2a2630;
+  --foreground: #ffffff;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-text-color: var(--text-color);
+  --color-border-color1: var(--border-color1);
+  --color-border-color2: var(--border-color2);
+  --color-green: var(--green);
+  --color-red: var(--red);
+  --color-yellow: var(--yellow);
+  --color-blue: var(--blue);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-surface3: var(--surface3);
+  --color-foreground: var(--foreground);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text-color);
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+/* Chrome, Safari, Edge */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+
+*::-webkit-scrollbar {
+  width: 0;
+}
+
+@keyframes toast-progress {
+  from {
+    width: 100%;
+  }
+  to {
+    width: 0%;
+  }
+}
+
+.animate-toast-progress {
+  animation-name: toast-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}

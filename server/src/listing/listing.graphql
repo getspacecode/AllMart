@@ -1,0 +1,56 @@
+scalar DateTime
+
+type getListing {
+  listingId: ID!
+  userId: ID!
+  title: String!
+  category: String!
+  group: String!
+  images: [String!]!
+  price: String!
+  description: String!
+  showPhoneNumber: Boolean!
+  fullName: String!
+  phoneNumber: String!
+  updatedAt: DateTime!
+  createdAt: DateTime! 
+}
+
+input addListing {
+  userId: ID!
+  title: String!
+  category: String!
+  group: String!
+  images: [String!]!
+  price: String!
+  description: String!
+  showPhoneNumber: Boolean!
+  fullName: String!
+  phoneNumber: String!
+}
+
+input editListing {
+  newTitle: String!
+  newCategory: String!
+  newGroup: String!
+  newDescription: String!
+  newPrice: String!
+  newShowPhone: Boolean!
+  listingId: ID!
+}
+
+input deleteListing {
+  listingId: ID!
+}
+
+type Query {
+  listing(listingId: ID!): getListing
+  myListings(userId: ID!): [getListing!]!
+  listings: [getListing!]!
+}
+
+type Mutation {
+  addListing(input: addListing!): getListing!
+  editListing(input: editListing!): getListing!
+  deleteListing(input: deleteListing!): getListing!
+}

@@ -1,0 +1,64 @@
+scalar DateTime
+
+type User {
+  userId: ID!
+  username: String!
+  fullName: String!
+  email: String!
+  phoneNumber: String!
+  links: [String!]!
+  roles: String
+  updatedAt: DateTime!,
+  createdAt: DateTime!,
+}
+
+type AuthPayload {
+  accessToken: String
+  user: User!
+}
+
+input Signin {
+  usernameORemail: String!
+  password: String!
+}
+
+input Signup {
+  username: String!
+  fullName: String!
+  email: String!
+  phoneNumber: String!
+  password: String!
+}
+
+input ResetPassword {
+  newPassword: String!
+  email: String!
+}
+
+input EditProfile {
+  userId: ID!
+  newUsername: String
+  newEmail: String
+  newPhoneNumber: String
+  newFullName: String 
+}
+
+input ChangePassword {
+  userId: ID!
+  oldPassword: String!
+  newPassword: String!
+  email: String!
+}
+
+type Query {
+  user: User!
+}
+
+type Mutation {
+  signin(input: Signin!): AuthPayload! 
+  signup(input: Signup!): AuthPayload!
+  resetPassword(input: ResetPassword!): Boolean!  
+  editProfile(input: EditProfile!): User!
+  changePassword(input: ChangePassword!): Boolean!
+  logout: Boolean! 
+}
