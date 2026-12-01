@@ -36,7 +36,7 @@ export class Authresolver {
 
     ctx.res.cookie('access_token', token, {
       httpOnly: true,
-      sameSite: 'none',
+      sameSite: 'lax',
       secure: true,
       maxAge: 60 * 60 * 1000,
     });
@@ -66,7 +66,7 @@ export class Authresolver {
 
     ctx.res.cookie('access_token', token, {
       httpOnly: true,
-      sameSite: 'none',
+      sameSite: 'lax',
       secure: true,
       maxAge: 60 * 60 * 1000,
     });
