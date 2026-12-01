@@ -1,8 +1,0 @@
-{
-  "rewrites": [
-    {
-      "source": "/graphql",
-      "destination": "https://allmart-nnzq.onrender.com/graphql"
-    }
-  ]
-}
