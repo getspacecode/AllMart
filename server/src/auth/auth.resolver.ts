@@ -36,8 +36,8 @@ export class Authresolver {
 
     ctx.res.cookie('access_token', token, {
       httpOnly: true,
-      sameSite: 'lax',
-      secure: false,
+      sameSite: 'none',
+      secure: true,
       maxAge: 60 * 60 * 1000,
     });
 
@@ -66,8 +66,8 @@ export class Authresolver {
 
     ctx.res.cookie('access_token', token, {
       httpOnly: true,
-      sameSite: 'lax',
-      secure: false,
+      sameSite: 'none',
+      secure: true,
       maxAge: 60 * 60 * 1000,
     });
 
@@ -96,8 +96,8 @@ export class Authresolver {
   logout(@Context() ctx: { res: Response }) {
     ctx.res.clearCookie('access_token', {
       httpOnly: true,
-      sameSite: 'lax',
-      secure: false,
+      sameSite: 'none',
+      secure: true,
       path: '/',
     });
 
