@@ -96,7 +96,7 @@ export class Authresolver {
   logout(@Context() ctx: { res: Response }) {
     ctx.res.clearCookie('access_token', {
       httpOnly: true,
-      sameSite: 'none',
+      sameSite: 'lax',
       secure: true,
       path: '/',
     });
