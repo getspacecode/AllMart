@@ -1,5 +1,6 @@
-const endpoint =
-  process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3001/graphql";
+const endpoint = process.env.NEXT_PUBLIC_API_URL
+  ? `${process.env.NEXT_PUBLIC_API_URL}/graphql`
+  : "http://localhost:3001/graphql";
 
 export async function gql<T>(
   query: string,
