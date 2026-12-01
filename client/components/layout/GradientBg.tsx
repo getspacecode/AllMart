@@ -1,29 +1,17 @@
 "use client"; // samo za Next.js
 
-/**
- * GradientBg – animirane mutne mrlje u pozadini.
- *
- * Svaka mrlja (blob) može imati:
- *   left     – pozicija sleva, bilo koja CSS vrednost   (default "50%")
- *   top      – pozicija odozgo                          (default "50%")
- *   color    – bilo koja CSS boja: "#3b82f6", "rgba(59,130,246,0.2)", "hsl(...)"
- *              (default "rgba(59,130,246,0.2)")
- *   size     – prečnik u px                             (default 384)
- *   blur     – zamućenje u px                           (default 64)
- *   float    – putanja lebdenja: "a" | "b" | "c"        (default se menja po redu)
- *   duration – trajanje jednog kruga lebdenja u s       (default 14 + index * 3)
- *   delay    – kašnjenje fade-in efekta u s             (default index * 0.3)
- *
- * Upotreba:
- *   <GradientBg blobs={[
- *     { left: "65%", top: "50%", color: "rgba(59,130,246,0.2)" },
- *     { left: "5%",  top: "20%", color: "#facc1533", size: 500 },
- *   ]} />
- *
- * Roditelj treba da ima "relative" (npr. <section className="relative overflow-hidden">).
- */
+export type GradientBlob = {
+  left?: string;
+  top?: string;
+  color?: string;
+  size?: number;
+  blur?: number;
+  float?: "a" | "b" | "c";
+  duration?: number;
+  delay?: number;
+};
 
-const DEFAULT_BLOBS = [
+const DEFAULT_BLOBS: GradientBlob[] = [
   { left: "65%", top: "50%", color: "rgba(59,130,246,0.2)" },
   { left: "5%", top: "20%", color: "rgba(59,130,246,0.2)" },
   { left: "55%", top: "0%", color: "rgba(250,204,21,0.2)" },
@@ -32,7 +20,13 @@ const DEFAULT_BLOBS = [
 
 const FLOATS = ["a", "b", "c"];
 
-export default function GradientBg({ blobs = DEFAULT_BLOBS, className = "" }) {
+export default function GradientBg({
+  blobs = DEFAULT_BLOBS,
+  className = "",
+}: {
+  blobs?: GradientBlob[];
+  className?: string;
+}) {
   return (
     <div
       aria-hidden="true"

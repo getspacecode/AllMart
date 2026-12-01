@@ -12,7 +12,7 @@ export type ResetPasswordInput = {
 };
 
 export async function ResetPasswordReq(input: ResetPasswordInput) {
-  const data = gql<{ resetPassword: boolean }>(RESET_MUTATION, { input });
+  const data = await gql<{ resetPassword: boolean }>(RESET_MUTATION, { input });
 
   return data.resetPassword;
 }
