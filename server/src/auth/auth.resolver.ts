@@ -1,4 +1,4 @@
-import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { Args, Context, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { AuthService } from './auth.service';
 import {
   Signup,
@@ -10,7 +10,7 @@ import {
 import { Res, UseGuards } from '@nestjs/common';
 import { JwtGuard } from './jwt/jwt.guard';
 import { CurrentUser } from './jwt/current-user.decorator';
-import type { Request, Response } from 'express';
+import type { Response } from 'express';
 import { JwtService } from '@nestjs/jwt';
 
 @Resolver()
@@ -23,7 +23,7 @@ export class Authresolver {
   @Mutation('signin')
   async signin(
     @Args('input') input: Signin,
-    @Res({ passthrough: true }) res: Response,
+    @Context() ctx: { res: Response },
   ) {
     const user = await this.auth.signin(input);
     const token = await this.jwt.sign({
@@ -33,7 +33,7 @@ export class Authresolver {
       id: user.id,
     });
 
-    res.cookie('access_token', token, {
+    ctx.res.cookie('access_token', token, {
       httpOnly: true,
       sameSite: 'none',
       secure: true,
@@ -53,7 +53,7 @@ export class Authresolver {
   @Mutation('signup')
   async signup(
     @Args('input') input: Signup,
-    @Res({ passthrough: true }) res: Response,
+    @Context() ctx: { res: Response },
   ) {
     const user = await this.auth.signup(input);
     const token = await this.jwt.sign({
@@ -63,7 +63,7 @@ export class Authresolver {
       id: user.id,
     });
 
-    res.cookie('access_token', token, {
+    ctx.res.cookie('access_token', token, {
       httpOnly: true,
       sameSite: 'none',
       secure: true,
@@ -93,8 +93,8 @@ export class Authresolver {
   }
 
   @Mutation('logout')
-  logout(@Res({ passthrough: true }) res: Response) {
-    res.clearCookie('access_token', {
+  logout(@Context() ctx: { res: Response }) {
+    ctx.res.clearCookie('access_token', {
       httpOnly: true,
       sameSite: 'none',
       secure: true,
