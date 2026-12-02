@@ -23,7 +23,7 @@ import { useMounted } from "../context/useMounted";
 import useMyListing from "../hooks/query/useListing/query/useMyListing";
 
 export default function Sidebar() {
-  const { isOpen } = useSidebar();
+  const { isOpen, close } = useSidebar();
   const path = usePathname();
   const router = useRouter();
 
@@ -129,6 +129,13 @@ export default function Sidebar() {
     },
   ];
 
+  const handleItemClick = (link?: string) => {
+    if (window.innerWidth < 768) {
+      close();
+    }
+    if (link) router.push(link);
+  };
+
   if (path.startsWith("/auth")) {
     return null;
   }
@@ -190,7 +197,7 @@ export default function Sidebar() {
           return (
             <div
               key={item.index}
-              onClick={() => router.push(item.link ? item.link : "")}
+              onClick={() => handleItemClick(item.link)}
               className={`flex items-center ${isOpen ? "justify-between" : "justify-center"} gap-2 h-10 w-full md:p-2 p-5 rounded-xl cursor-pointer hover:bg-surface/80 transition-all duration-300 ease-in-out relative`}
             >
               <div className="flex items-center gap-2">
