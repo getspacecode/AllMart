@@ -30,7 +30,7 @@ export function SigninPage() {
     mutationFn: signinReq,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: ["user"] });
-      router.replace("/");
+      router.push("/");
       setLoading(false);
     },
     onError: (err) => {
