@@ -37,6 +37,7 @@ export class Authresolver {
       httpOnly: true,
       sameSite: 'none',
       secure: true,
+      path: '/',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
@@ -66,6 +67,7 @@ export class Authresolver {
       httpOnly: true,
       sameSite: 'none',
       secure: true,
+      path: '/',
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
