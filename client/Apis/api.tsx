@@ -1,5 +1,4 @@
-const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3001";
-const endpoint = `${baseUrl}/graphql`;
+const endpoint = "/api/graphql";
 
 export async function gql<T>(
   query: string,
@@ -10,7 +9,6 @@ export async function gql<T>(
     credentials: "include",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${localStorage.getItem("token")}`,
     },
     body: JSON.stringify({ query, variables }),
   });

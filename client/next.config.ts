@@ -27,6 +27,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
+  async rewrites() {
+    return [
+      {
+        source: "/api/graphql",
+        destination: "https://allmart-nnzq.onrender.com/graphql",
+      },
+    ];
+  },
 };
 
 export default nextConfig;

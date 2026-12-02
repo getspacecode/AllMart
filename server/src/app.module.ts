@@ -27,6 +27,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       }),
       playground: false,
       plugins: [ApolloServerPluginLandingPageLocalDefault() as any],
+      csrfPrevention: false,
     }),
     AuthModule,
     ListingModule,

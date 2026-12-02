@@ -1,4 +1,4 @@
-import { Args, Context, Mutation, Query, Resolver } from '@nestjs/graphql';
+import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { AuthService } from './auth.service';
 import {
   Signup,
@@ -7,7 +7,7 @@ import {
   EditProfile,
   ChangePassword,
 } from '../graphql';
-import { UseGuards } from '@nestjs/common';
+import { Res, UseGuards } from '@nestjs/common';
 import { JwtGuard } from './jwt/jwt.guard';
 import { CurrentUser } from './jwt/current-user.decorator';
 import type { Request, Response } from 'express';
@@ -23,7 +23,7 @@ export class Authresolver {
   @Mutation('signin')
   async signin(
     @Args('input') input: Signin,
-    @Context() ctx: { res: Response; req: Request },
+    @Res({ passthrough: true }) res: Response,
   ) {
     const user = await this.auth.signin(input);
     const token = await this.jwt.sign({
@@ -33,7 +33,7 @@ export class Authresolver {
       id: user.id,
     });
 
-    ctx.res.cookie('access_token', token, {
+    res.cookie('access_token', token, {
       httpOnly: true,
       sameSite: 'none',
       secure: true,
@@ -53,7 +53,7 @@ export class Authresolver {
   @Mutation('signup')
   async signup(
     @Args('input') input: Signup,
-    @Context() ctx: { res: Response; req: Request },
+    @Res({ passthrough: true }) res: Response,
   ) {
     const user = await this.auth.signup(input);
     const token = await this.jwt.sign({
@@ -63,7 +63,7 @@ export class Authresolver {
       id: user.id,
     });
 
-    ctx.res.cookie('access_token', token, {
+    res.cookie('access_token', token, {
       httpOnly: true,
       sameSite: 'none',
       secure: true,
@@ -93,10 +93,10 @@ export class Authresolver {
   }
 
   @Mutation('logout')
-  logout(@Context() ctx: { res: Response }) {
-    ctx.res.clearCookie('access_token', {
+  logout(@Res({ passthrough: true }) res: Response) {
+    res.clearCookie('access_token', {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: 'none',
       secure: true,
       path: '/',
     });
