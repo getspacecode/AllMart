@@ -135,12 +135,12 @@ export default function Sidebar() {
 
   return (
     <div
-      className={`fixed left-0 md:top-20 bottom-20 z-50 h-full bg-background flex-col gap-2 items-center
-    transition-all duration-300 ease-in-out md:py-2 py-20 overflow-hidden
+      className={`fixed left-0 md:top-20 bottom-20 z-50 bg-background flex flex-col gap-2 items-center
+    transition-all duration-300 ease-in-out md:py-2 py-20
     ${
       isOpen
-        ? "flex w-[50%] md:w-55 p-2 border-r-2 border-r-border-color1"
-        : "hidden md:flex md:w-20 md:p-2 md:border-r-2 md:border-r-border-color1"
+        ? "flex w-[50%] md:w-55 p-2 border-r-2 border-r-border-color1 overflow-y-auto overscroll-contain"
+        : "hidden md:flex md:w-20 md:p-2 md:border-r-2 md:border-r-border-color1 md:overflow-y-auto"
     }`}
     >
       {/* User Info */}
