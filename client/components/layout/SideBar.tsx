@@ -142,12 +142,14 @@ export default function Sidebar() {
 
   return (
     <div
-      className={`h-screen fixed left-0 md:top-20 top-0 z-20 bg-background flex flex-col gap-2 items-center
-    transition-all duration-300 ease-in-out md:py-2 pb-10 overflow-y-auto
+      className={`fixed left-0 md:top-20 top-0 z-20 bg-background flex flex-col gap-2 items-center
+    transition-all duration-300 ease-in-out md:py-2 pb-10
+    overflow-y-auto overscroll-y-contain
+    [height:100dvh] md:h-[calc(100vh-5rem)]
     ${
       isOpen
-        ? "flex w-[50%] md:w-55 p-2 border-r-2 border-r-border-color1 overflow-y-auto"
-        : "hidden md:flex md:w-20 md:p-2 md:border-r-2 md:border-r-border-color1 md:overflow-y-auto"
+        ? "flex w-[50%] md:w-55 p-2 border-r-2 border-r-border-color1"
+        : "hidden md:flex md:w-20 md:p-2 md:border-r-2 md:border-r-border-color1"
     }`}
     >
       {/* User Info */}
