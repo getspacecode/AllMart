@@ -17,7 +17,6 @@ import {
 import useUser from "../hooks/query/useUser";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import useMyListing from "../hooks/query/useListing/query/useMyListing";
 
 export default function Navbar() {
   const router = useRouter();
@@ -117,13 +116,17 @@ export default function Navbar() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 5, opacity: 0 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="md:hidden flex items-center justify-center absolute -top-20 w-full p-5"
+            className="md:hidden flex items-center justify-center gap-5 absolute -top-20 w-full p-5 bg-surface"
           >
             <input
               type="text"
               placeholder="Search..."
               className="w-full h-full rounded-xl border-2 border-border-color1 p-2 outline-0"
             />
+
+            <div>
+              <Search4 size={24} />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
