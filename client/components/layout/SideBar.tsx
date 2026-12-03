@@ -182,7 +182,9 @@ export default function Sidebar() {
 
       {/* Sidebar Proops */}
       <div
-        className={`flex flex-col ${isOpen ? "items-start" : "items-center"} gap-2 w-full`}
+        className={`flex flex-col ${
+          isOpen ? "items-start" : "items-center"
+        } gap-2 w-full shrink-0 pb-24`}
       >
         {SidebarProops.map((item) => {
           if (item.id === "divider") {
