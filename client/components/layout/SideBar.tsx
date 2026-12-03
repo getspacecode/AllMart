@@ -143,7 +143,7 @@ export default function Sidebar() {
   return (
     <div
       className={`h-screen fixed left-0 md:top-20 top-0 z-20 bg-background flex flex-col gap-2 items-center
-    transition-all duration-300 ease-in-out py-2
+    transition-all duration-300 ease-in-out md:py-2 pb-10 overflow-y-auto
     ${
       isOpen
         ? "flex w-[50%] md:w-55 p-2 border-r-2 border-r-border-color1 overflow-y-auto"
@@ -152,7 +152,7 @@ export default function Sidebar() {
     >
       {/* User Info */}
       <div
-        className={`${isOpen ? "md:flex hidden" : "md:hidden flex"} flex-col flex-wrap items-start justify-start gap-2 w-full px-3 mt-3 cursor-pointer`}
+        className={`${isOpen ? "flex" : "md:hidden flex"} flex-col flex-wrap items-start justify-start gap-2 w-full px-3 mt-3 cursor-pointer`}
         onClick={() => router.push(user ? `/profile/my-profile` : "")}
       >
         <span className="text-sm flex items-center justify-between w-full gap-2">
@@ -175,7 +175,7 @@ export default function Sidebar() {
 
       {/* Divider */}
       <div
-        className={`${isOpen ? "md:flex hidden" : "md:hidden flex"} border-t border-t-border-color1 w-full h-1`}
+        className={`${isOpen ? "flex" : "md:hidden flex"} border-t border-t-border-color1 w-full h-1`}
       />
 
       {/* Sidebar Proops */}
