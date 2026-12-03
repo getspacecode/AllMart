@@ -143,8 +143,8 @@ export default function Sidebar() {
   return (
     <div
       className={`fixed left-0 md:top-20 top-0 z-20 bg-background flex flex-col gap-2 items-center
-    transition-all duration-300 ease-in-out md:py-2 pb-10
-    overflow-y-auto overscroll-y-contain
+    transition-all duration-300 ease-in-out md:py-2
+    overflow-x-hidden overflow-y-auto overscroll-y-contain
     [height:100dvh] md:h-[calc(100vh-5rem)]
     ${
       isOpen
