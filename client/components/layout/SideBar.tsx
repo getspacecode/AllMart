@@ -68,12 +68,6 @@ export default function Sidebar() {
       id: "divider",
     },
     {
-      index: 4,
-      icon: <Gift2 size={20} />,
-      text: "Offer",
-      link: "/boost/offer",
-    },
-    {
       index: 4.1,
       icon: <Rocket size={20} />,
       text: "Promotion",

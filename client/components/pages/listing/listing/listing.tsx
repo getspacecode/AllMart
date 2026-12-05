@@ -75,12 +75,6 @@ export function ListingPage() {
 
   const ListingOffer = [
     {
-      index: 1,
-      text: "Offers",
-      icon: <Gift2 size={20} />,
-      href: "/boost/offer",
-    },
-    {
       index: 2,
       text: "Promotion",
       icon: <Rocket size={20} />,
