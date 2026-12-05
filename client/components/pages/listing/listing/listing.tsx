@@ -7,7 +7,10 @@ import {
   Bookmark,
   Call,
   ForwardRight,
+  Gift2,
   Like2,
+  Repeat,
+  Rocket,
   User,
 } from "reicon-react";
 import ImageCarousel from "./components/ImageCarousel";
@@ -36,6 +39,27 @@ export function ListingPage() {
     return isNumber ? `${value}$` : value;
   };
 
+  function timeAgo(dateString?: string) {
+    if (!dateString) return "";
+
+    const created = new Date(dateString).getTime();
+    if (isNaN(created)) return "";
+
+    const diffMs = Date.now() - created;
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+    if (diffDays <= 0) return "Today";
+    if (diffDays === 1) return "1 day ago";
+    if (diffDays < 30) return `${diffDays} days ago`;
+
+    const months = Math.floor(diffDays / 30);
+    if (months === 1) return "1 month ago";
+    if (months < 12) return `${months} months ago`;
+
+    const years = Math.floor(months / 12);
+    return years === 1 ? "1 year ago" : `${years} years ago`;
+  }
+
   const isOwner =
     !!user?.userId && !!list?.userId && user.userId === list.userId;
 
@@ -46,6 +70,27 @@ export function ListingPage() {
       index: 3,
       icon: <ForwardRight size={24} />,
       onClick: () => setIsShare((prev) => !prev),
+    },
+  ];
+
+  const ListingOffer = [
+    {
+      index: 1,
+      text: "Offers",
+      icon: <Gift2 size={20} />,
+      href: "/boost/offer",
+    },
+    {
+      index: 2,
+      text: "Promotion",
+      icon: <Rocket size={20} />,
+      href: "/boost/promotion",
+    },
+    {
+      index: 3,
+      text: "Restore",
+      icon: <Repeat size={20} />,
+      href: "/boost/restore",
     },
   ];
 
@@ -120,6 +165,15 @@ export function ListingPage() {
                   <div className="px-15 py-3 rounded-full bg-neutral-800/50 animate-pulse" />
                 ) : (
                   formatPrice(list?.price)
+                )}
+              </div>
+
+              {/* Created At */}
+              <div className="text-border-color2 text-sm">
+                {isLoadingList ? (
+                  <div className="px-15 py-3 rounded-full bg-neutral-800/50 animate-pulse" />
+                ) : (
+                  timeAgo(list?.createdAt)
                 )}
               </div>
             </div>
@@ -208,6 +262,29 @@ export function ListingPage() {
             {list?.showPhoneNumber ? list.phoneNumber : "Contact"}
           </div>
         </div>
+
+        {/* Boost listing */}
+        <>
+          {isOwner && (
+            <div className="flex flex-col gap-5 items-start lg:w-[80%] md:w-[90%] w-full bg-surface2 p-5 rounded-lg">
+              <div className="md:text-lg text-sm">Boost this post</div>
+
+              {/* Offers */}
+              <div className="flex flex-col items-start gap-5">
+                {ListingOffer.map((item) => (
+                  <div
+                    key={item.index}
+                    onClick={() => router.push(item.href)}
+                    className="flex items-center gap-5 cursor-pointer hover:bg-surface px-5 py-3 rounded-lg transition-all duration-200 ease-in-out"
+                  >
+                    <div>{item.icon}</div>
+                    <div>{item.text}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
 
         {isShare && <IsShared />}
       </div>

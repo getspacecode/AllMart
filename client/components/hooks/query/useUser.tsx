@@ -1,6 +1,18 @@
 import { gql } from "@/Apis/api";
 import { useQuery } from "@tanstack/react-query";
 
+export type User = {
+  userId: string;
+  username: string;
+  fullName: string;
+  email: string;
+  phoneNumber: string;
+  links: string[];
+  roles: string | null;
+  updatedAt: string;
+  createdAt: string;
+};
+
 const USER_QUERY = `
   query User {
     user {
@@ -16,18 +28,6 @@ const USER_QUERY = `
     }
   }
 `;
-
-export type User = {
-  userId: string;
-  username: string;
-  fullName: string;
-  email: string;
-  phoneNumber: string;
-  links: string[];
-  roles: string | null;
-  updatedAt: string;
-  createdAt: string;
-};
 
 export default function useUser() {
   return useQuery({

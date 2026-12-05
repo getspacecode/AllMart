@@ -14,6 +14,7 @@ export const LISTING_QUERY = `
      phoneNumber
      updatedAt
      createdAt
+     discount
    }
  } 
 `;
@@ -34,6 +35,7 @@ export const MYLISTING_QUERY = `
       phoneNumber
       updatedAt
       createdAt
+      discount
     }
   }
 `;
@@ -54,6 +56,7 @@ export const LISTING_BY_ID_QUERY = `
      phoneNumber
      updatedAt
      createdAt
+     discount
    }
  } 
 `;

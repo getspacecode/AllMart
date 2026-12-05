@@ -202,7 +202,7 @@ export default function Sidebar() {
             <div
               key={item.index}
               onClick={() => handleItemClick(item.link)}
-              className={`flex items-center ${isOpen ? "justify-between" : "justify-center"} gap-2 h-10 w-full md:p-2 p-5 rounded-xl cursor-pointer hover:bg-surface/80 transition-all duration-300 ease-in-out relative`}
+              className={`flex items-center ${isOpen ? "justify-between" : "justify-center"} ${path === item.link && "bg-surface/80"} gap-2 h-10 w-full md:p-2 p-5 rounded-xl cursor-pointer hover:bg-surface/80 transition-all duration-300 ease-in-out relative`}
             >
               <div className="flex items-center gap-2">
                 {item.icon}

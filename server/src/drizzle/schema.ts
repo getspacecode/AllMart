@@ -29,4 +29,5 @@ export const Listing = pgTable('listing', {
   phoneNumber: text('phone_number').notNull(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
   createdAt: timestamp('created_at').notNull().defaultNow(),
+  discount: text('discount').default(''),
 });

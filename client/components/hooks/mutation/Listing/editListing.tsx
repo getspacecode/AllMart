@@ -10,6 +10,7 @@ const EDIT_LISTING_MUTATION = `
       description
       price
       showPhoneNumber
+      discount
     }
   }
 `;
@@ -22,6 +23,7 @@ export type EditListingDTO = {
   newPrice: string;
   newShowPhone: boolean;
   listingId: string;
+  discount: string | null;
 };
 
 export async function EditListingReq(input: EditListingDTO) {

@@ -98,18 +98,6 @@ export function ProfilePage() {
       text: "Notification center",
       href: "/notification/notification-center",
     },
-    {
-      index: 1,
-      icon: <Inbox size={24} />,
-      text: "Send to email",
-      href: "/notification/notification-email",
-    },
-    {
-      index: 2,
-      icon: <Iphone size={24} />,
-      text: "Push notification",
-      href: "/notification/notification-push",
-    },
   ];
 
   return (

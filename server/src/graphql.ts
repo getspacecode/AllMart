@@ -62,6 +62,7 @@ export class EditListing {
     newPrice: string;
     newShowPhone: boolean;
     listingId: string;
+    discount?: Nullable<string>;
 }
 
 export class DeleteListing {
@@ -129,6 +130,7 @@ export class GetListing {
     phoneNumber: string;
     updatedAt: DateTime;
     createdAt: DateTime;
+    discount?: Nullable<string>;
 }
 
 export type DateTime = any;

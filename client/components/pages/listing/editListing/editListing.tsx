@@ -21,6 +21,7 @@ export function EditListingPage() {
   // State from SecondSection
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
+  const [discount, setDiscount] = useState("");
   const [mode, setMode] = useState<"free" | "contact" | null>(null);
   const [showPhone, setShowPhone] = useState(false);
 
@@ -61,6 +62,7 @@ export function EditListingPage() {
       newPrice: selectedPrice,
       newShowPhone: showPhone,
       listingId: listingId,
+      discount: discount,
     });
   }
 
@@ -94,6 +96,8 @@ export function EditListingPage() {
           setNewDescription={setDescription}
           newPrice={price}
           setNewPrice={setPrice}
+          discount={discount}
+          setDiscount={setDiscount}
           newMode={mode}
           setNewMode={setMode}
           showNewPhone={showPhone}

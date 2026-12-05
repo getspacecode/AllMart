@@ -15,6 +15,8 @@ type SecondSectionProps = {
   setNewMode: React.Dispatch<React.SetStateAction<"free" | "contact" | null>>;
   showNewPhone: boolean;
   setNewShowPhone: (v: boolean) => void;
+  discount: string;
+  setDiscount: (v: string) => void;
   listingId: string;
 };
 
@@ -27,6 +29,8 @@ export function SecondSection({
   setNewMode,
   showNewPhone,
   setNewShowPhone,
+  discount,
+  setDiscount,
   listingId,
 }: SecondSectionProps) {
   const { data: user, isLoading: isLoadingUser } = useUser();
@@ -68,38 +72,54 @@ export function SecondSection({
       {/* Price and Description */}
       <div className="flex flex-col items-center gap-5 w-full">
         {/* Price */}
-        <div className="flex flex-col items-start gap-2 w-full bg-surface3 p-3 rounded-lg">
-          <span className="text-sm">New Price</span>
+        <div className="flex items-center gap-5 w-full">
+          <div className="flex flex-col items-start gap-2 w-full bg-surface3 p-3 rounded-lg">
+            <span className="text-sm">New Price</span>
 
-          <input
-            type="number"
-            placeholder="e.g. 24.99$"
-            value={newPrice}
-            onChange={(e) => setNewPrice(e.target.value)}
-            disabled={isDisabled}
-            className={`text-sm w-full h-12 rounded-sm border border-border-color1 px-5 outline-0 ${
-              isDisabled ? "opacity-50 cursor-not-allowed" : ""
-            }`}
-          />
+            <input
+              type="number"
+              placeholder="e.g. 24.99$"
+              value={newPrice}
+              onChange={(e) => setNewPrice(e.target.value)}
+              disabled={isDisabled}
+              className={`text-sm w-full h-12 rounded-sm border border-border-color1 px-5 outline-0 ${
+                isDisabled ? "opacity-50 cursor-not-allowed" : ""
+              }`}
+            />
 
-          <div className="flex items-center gap-5">
-            <div className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={newMode === "free"}
-                onChange={() => toggleMode("free")}
-              />
-              <span>Free</span>
+            <div className="flex items-center gap-5">
+              <div className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={newMode === "free"}
+                  onChange={() => toggleMode("free")}
+                />
+                <span>Free</span>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={newMode === "contact"}
+                  onChange={() => toggleMode("contact")}
+                />
+                <span>Contact</span>
+              </div>
             </div>
+          </div>
 
-            <div className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={newMode === "contact"}
-                onChange={() => toggleMode("contact")}
-              />
-              <span>Contact</span>
-            </div>
+          <div className="flex flex-col items-start gap-5 w-full bg-surface3 p-3 rounded-lg">
+            <span className="text-sm">Discount</span>
+            <input
+              type="text"
+              placeholder="Enter discount"
+              value={discount}
+              onChange={(e) => setDiscount(e.target.value)}
+              disabled={isDisabled}
+              className={`text-sm w-full h-12 rounded-sm border border-border-color1 px-5 outline-0 ${
+                isDisabled ? "opacity-50 cursor-not-allowed" : ""
+              }`}
+            />
           </div>
         </div>
 

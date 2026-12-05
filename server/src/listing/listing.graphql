@@ -14,6 +14,7 @@ type getListing {
   phoneNumber: String!
   updatedAt: DateTime!
   createdAt: DateTime! 
+  discount: String
 }
 
 input addListing {
@@ -37,6 +38,7 @@ input editListing {
   newPrice: String!
   newShowPhone: Boolean!
   listingId: ID!
+  discount: String
 }
 
 input deleteListing {

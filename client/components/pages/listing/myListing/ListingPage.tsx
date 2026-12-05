@@ -6,7 +6,7 @@ import ImageCarousel from "@/components/lib/imageCarousel/imageCarousel";
 import { Edit, Notes, User, X } from "reicon-react";
 import ReactMarkdown from "react-markdown";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { DeleteListingReq } from "@/components/hooks/mutation/Listing/deleteListing";
 
@@ -16,6 +16,7 @@ export function MyListingPage() {
   const [showDel, setShowDel] = useState<string | null>(null);
   const [isConfirm, setIsConfirm] = useState("");
   const [error, setError] = useState("");
+  const [search, setSearch] = useState("");
 
   const queryClient = useQueryClient();
 
@@ -82,6 +83,25 @@ export function MyListingPage() {
     });
   }
 
+  const filteredList = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    if (!q) return myList;
+
+    return myList.filter((item) => {
+      const title = (item.title ?? "").toLowerCase();
+      const category = (item.category ?? "").toLowerCase();
+      const group = (item.group ?? "").toLowerCase();
+      const price = (item.price ?? "").toString().toLowerCase();
+
+      return (
+        title.includes(q) ||
+        category.includes(q) ||
+        group.includes(q) ||
+        price.includes(q)
+      );
+    });
+  }, [myList, search]);
+
   return (
     <div className="flex items-center justify-center w-screen md:pt-25 p-5 md:pb-5 pb-25 md:pl-25">
       <div className="flex flex-col items-center gap-5 w-full">
@@ -100,6 +120,19 @@ export function MyListingPage() {
           </div>
         </div>
 
+        {/* Search */}
+        <div className="flex flex-col items-start gap-2 w-full">
+          <div>Search your listing</div>
+
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search your listings"
+            className="md:w-[50%] w-full h-12 text-sm rounded-lg px-5 outline-0 border border-border-color1"
+          />
+        </div>
+
         {/* Listing */}
         <div className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 w-full gap-5">
           {isLoadingMyList ? (
@@ -109,7 +142,7 @@ export function MyListingPage() {
               You have no listings yet.
             </div>
           ) : (
-            myList.map((item) => (
+            filteredList.map((item) => (
               <div
                 key={item.listingId}
                 className="w-full h-max p-5 rounded-lg bg-surface2 border border-border-color1 flex flex-col items-center gap-5 relative"

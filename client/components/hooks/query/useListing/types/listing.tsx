@@ -12,4 +12,5 @@ export type Listing = {
   phoneNumber: string;
   updatedAt: string;
   createdAt: string;
+  discount?: string | null;
 };

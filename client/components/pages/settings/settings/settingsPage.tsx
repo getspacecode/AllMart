@@ -39,18 +39,6 @@ export function SettingsPage() {
       href: `/notification/notification-center`,
     },
     {
-      index: 4,
-      text: "Notification email",
-      icon: <Inbox size={24} />,
-      href: `/notification/notification-email`,
-    },
-    {
-      index: 5,
-      text: "Push notification",
-      icon: <Iphone size={24} />,
-      href: `/notification/notification-push`,
-    },
-    {
       id: "listing",
       index: 5.1,
     },

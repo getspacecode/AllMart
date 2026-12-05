@@ -26,8 +26,6 @@
 
 #### /listing/list/[id]/[category]/[group] -> Pregled oglasa
 
-/listing/[category]/[search] -> Pretraga po kategoriji i pretrazi
-
 #### /listing/saved -> Sacuvani oglasi
 
 #### /listing/my-listing -> Pregled svojih oglasi
@@ -48,9 +46,6 @@
 -- Notifikacije --
 
 #### /notification/notification-center -> Glavni meni za notifikacije iskljucivo za website
-
-/notification/notification-email -> Pustanje notifikacija na vas email
-/notification/notification-push -> Pustanje notifikacija na vas broj telefona
 
 -- Mart Boost --
 /boost/offer -> Pregled svih ponuda ( Social boost, Extra photos and video, Verified Badge )

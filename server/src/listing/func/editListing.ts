@@ -10,6 +10,7 @@ export type EditListingDto = {
   newPrice: string;
   newShowPhone: boolean;
   listingId: string;
+  discount?: string | null;
 };
 
 export async function EditListing(dto: EditListingDto) {
@@ -31,6 +32,7 @@ export async function EditListing(dto: EditListingDto) {
       description: dto.newDescription,
       price: dto.newPrice,
       showPhoneNumber: dto.newShowPhone,
+      discount: dto.discount ?? null,
     })
     .where(eq(Listing.listingId, dto.listingId))
     .returning();
