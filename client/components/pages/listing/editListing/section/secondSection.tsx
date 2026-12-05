@@ -55,6 +55,7 @@ export function SecondSection({
       setNewPrice(list?.price || "");
     }
     setNewShowPhone(list?.showPhoneNumber || false);
+    setDiscount(list?.discount ?? "");
   }, [list?.listingId]);
 
   const isDisabled = newMode !== null;
@@ -113,7 +114,7 @@ export function SecondSection({
             <input
               type="text"
               placeholder="Enter discount"
-              value={discount}
+              value={discount ?? ""}
               onChange={(e) => setDiscount(e.target.value)}
               disabled={isDisabled}
               className={`text-sm w-full h-12 rounded-sm border border-border-color1 px-5 outline-0 ${
