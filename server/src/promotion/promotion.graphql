@@ -1,0 +1,23 @@
+scalar DateTime
+
+type GetPromotion {
+  userId: ID!
+  listingId: ID!
+  type: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+input AddPromotion {
+  userId: ID!
+  listingId: ID!
+  type: String!
+}
+
+type Query {
+  getPromotion(listingId: ID!): GetPromotion
+} 
+
+type Mutation {
+  addPromotion(input: AddPromotion!): GetPromotion!
+}

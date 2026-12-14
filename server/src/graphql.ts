@@ -69,6 +69,12 @@ export class DeleteListing {
     listingId: string;
 }
 
+export class AddPromotion {
+    userId: string;
+    listingId: string;
+    type: string;
+}
+
 export class User {
     userId: string;
     username: string;
@@ -94,6 +100,8 @@ export abstract class IQuery {
     abstract myListings(userId: string): GetListing[] | Promise<GetListing[]>;
 
     abstract listings(): GetListing[] | Promise<GetListing[]>;
+
+    abstract getPromotion(listingId: string): Nullable<GetPromotion> | Promise<Nullable<GetPromotion>>;
 }
 
 export abstract class IMutation {
@@ -114,6 +122,8 @@ export abstract class IMutation {
     abstract editListing(input: EditListing): GetListing | Promise<GetListing>;
 
     abstract deleteListing(input: DeleteListing): GetListing | Promise<GetListing>;
+
+    abstract addPromotion(input: AddPromotion): GetPromotion | Promise<GetPromotion>;
 }
 
 export class GetListing {
@@ -131,6 +141,14 @@ export class GetListing {
     updatedAt: DateTime;
     createdAt: DateTime;
     discount?: Nullable<string>;
+}
+
+export class GetPromotion {
+    userId: string;
+    listingId: string;
+    type: string;
+    createdAt: DateTime;
+    updatedAt: DateTime;
 }
 
 export type DateTime = any;

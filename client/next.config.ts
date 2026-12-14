@@ -32,7 +32,7 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/api/graphql",
-        destination: "https://allmart-nnzq.onrender.com/graphql",
+        destination: `${process.env.NEXT_PUBLIC_SITE_URL}/graphql`,
       },
     ];
   },

@@ -7,8 +7,8 @@ import {
   Bookmark,
   Call,
   ForwardRight,
-  Gift2,
   Like2,
+  Refresh,
   Repeat,
   Rocket,
   User,
@@ -163,12 +163,14 @@ export function ListingPage() {
               </div>
 
               {/* Created At */}
-              <div className="text-border-color2 text-sm">
+              <div className="text-border-color2 text-sm flex items-center gap-5">
                 {isLoadingList ? (
                   <div className="px-15 py-3 rounded-full bg-neutral-800/50 animate-pulse" />
                 ) : (
                   timeAgo(list?.createdAt)
                 )}
+
+                {isOwner && <Refresh size={20} className="cursor-pointer" />}
               </div>
             </div>
 

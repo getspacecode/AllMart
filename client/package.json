@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@tanstack/react-query": "^5.105.0",
+    "dodopayments-checkout": "^2.3.0",
     "embla-carousel-react": "^8.6.0",
     "ioredis": "^6.0.0",
     "motion": "^14.9.0",

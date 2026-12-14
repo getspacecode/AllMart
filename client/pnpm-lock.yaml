@@ -11,6 +11,9 @@ importers:
       '@tanstack/react-query':
         specifier: ^5.105.0
         version: 5.105.0(@types/react@19.3.0)(react@19.3.1)
+      dodopayments-checkout:
+        specifier: ^2.3.0
+        version: 2.3.0
       embla-carousel-react:
         specifier: ^8.6.0
         version: 8.6.0(react@19.3.1)
@@ -1104,6 +1107,10 @@ packages:
   doctrine@2.1.0:
     resolution: {integrity: sha512-35mSku4ZXK0vfCuHEDAwt55dg2jNajHZ1odvF+8SSr82EsZY4QmXfuWso8oEd8zRhVObSN18aM0CjSdoBX7zIw==}
     engines: {node: '>=0.10.0'}
+
+  dodopayments-checkout@2.3.0:
+    resolution: {integrity: sha512-PHjk1PrG6BLYXW5vJ6LdlQJv8QuIE8WmD4HGeeF9rO2e76TpnAGKU6pOmwGQK8RoqWEuAdb7fqD3fwjGr/1zOw==}
+    engines: {node: '>=18.0.0'}
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -3479,6 +3486,8 @@ snapshots:
   doctrine@2.1.0:
     dependencies:
       esutils: 2.0.3
+
+  dodopayments-checkout@2.3.0: {}
 
   dunder-proto@1.0.1:
     dependencies:

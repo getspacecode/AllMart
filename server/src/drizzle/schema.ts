@@ -31,3 +31,12 @@ export const Listing = pgTable('listing', {
   createdAt: timestamp('created_at').notNull().defaultNow(),
   discount: text('discount').default(''),
 });
+
+export const Promotion = pgTable('promotion', {
+  id: uuid('id').notNull().defaultRandom(),
+  userId: uuid('user_id').notNull(),
+  listingId: uuid('listing_id').notNull().primaryKey(),
+  type: text('type').notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+});

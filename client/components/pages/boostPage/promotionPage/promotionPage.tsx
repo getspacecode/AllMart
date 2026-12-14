@@ -1,149 +1,125 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { ChartBarTrendUp, GemSparkle, Home6, StarFall2 } from "reicon-react";
+import { AddPromotionReq } from "@/components/hooks/mutation/Promotion/addPromotion";
+import useUser from "@/components/hooks/query/useUser";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { DodoPayments } from "dodopayments-checkout";
+import { useEffect, useState } from "react";
+import { FirstSection } from "./sections/firstSection";
+import { SecondSection } from "./sections/secondSection";
+import { useSearchParams } from "next/navigation";
 
 export function PromotionPage() {
-  const router = useRouter();
+  const query = useQueryClient();
 
-  const PromotionSection = [
-    {
-      index: 1,
-      text: "TOP ads",
-      icon: <ChartBarTrendUp size={24} />,
-      price: 2,
-      withPromotion: [
-        {
-          id: 1,
-          text: "First in the category",
-        },
-        {
-          id: 2,
-          text: "Blue TOP badge",
-        },
-        {
-          id: 3,
-          text: "Automatic renewal",
-        },
-      ],
-      exp: "7 days",
+  const [selectedPromotion, setSelectedPromotion] = useState<string | null>(
+    null,
+  );
+  const [selectedListing, setSelectedListing] = useState<string | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  const searchParams = useSearchParams();
+  const step = searchParams.get("id");
+
+  const { data: user } = useUser();
+
+  useEffect(() => {
+    DodoPayments.Initialize({
+      mode: "test",
+      displayType: "overlay",
+      onEvent: (event) => {
+        if (event.event_type === "checkout.error") {
+          console.error("Checkout error:", event.data?.message);
+        }
+      },
+    });
+  }, []);
+
+  useEffect(() => {
+    const savedPromotion = localStorage.getItem("selectedPromotion");
+
+    if (savedPromotion) {
+      setSelectedPromotion(savedPromotion);
+    }
+
+    setIsLoaded(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isLoaded) return;
+
+    if (selectedPromotion) {
+      localStorage.setItem("selectedPromotion", selectedPromotion);
+    } else {
+      localStorage.removeItem("selectedPromotion");
+    }
+  }, [selectedPromotion, isLoaded]);
+
+  const mutation = useMutation({
+    mutationFn: AddPromotionReq,
+    onSuccess: async () => {
+      await query.invalidateQueries({ queryKey: ["promotion"] });
+      setSelectedPromotion(null);
+      setSelectedListing(null);
+      localStorage.removeItem("selectedPromotion");
     },
-    {
-      index: 2,
-      text: "Featured ads",
-      icon: <StarFall2 size={24} />,
-      price: 4,
-      withPromotion: [
-        {
-          id: 1,
-          text: "First in the category",
-        },
-        {
-          id: 2,
-          text: "Yellow frame",
-        },
-        {
-          id: 3,
-          text: "FEATURED badge",
-        },
-        {
-          id: 4,
-          text: "Automatic renewal",
-        },
-      ],
-      exp: "7 days",
+
+    onError: (err) => {
+      console.log(err);
     },
-    {
-      index: 3,
-      text: "Premium ads",
-      icon: <GemSparkle size={24} />,
-      price: 10,
-      withPromotion: [
-        {
-          id: 1,
-          text: "First in the category",
-        },
-        {
-          id: 2,
-          text: "Greater visibility",
-        },
-        {
-          id: 3,
-          text: "PREMIUM badge",
-        },
-        {
-          id: 4,
-          text: "Automatic renewal",
-        },
-      ],
-      exp: "30 days",
-    },
-    {
-      index: 4,
-      text: "Homepage ads",
-      icon: <Home6 size={24} />,
-      price: 3,
-      withPromotion: [
-        {
-          id: 1,
-          text: "Display on Home Page",
-        },
-        {
-          id: 2,
-          text: "Automatic renewal",
-        },
-      ],
-      exp: "7 days",
-    },
-  ];
+  });
+
+  async function AddPromotion() {
+    if (!user?.userId || !selectedListing || !selectedPromotion) return;
+
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: user.userId,
+          listingId: selectedListing,
+          type: selectedPromotion,
+        }),
+      });
+
+      const { checkoutUrl, error } = await res.json();
+
+      if (!res.ok || !checkoutUrl) throw new Error(error);
+
+      await DodoPayments.Checkout.open({ checkoutUrl });
+
+      mutation.mutate({
+        userId: user.userId,
+        listingId: selectedListing,
+        type: selectedPromotion,
+      });
+    } catch (err) {
+      console.error("Payment failed:", err);
+    }
+  }
 
   return (
     <div className="flex items-center justify-center w-screen md:pt-25 p-5 md:pb-5 pb-25 md:pl-25">
       <div className="flex flex-col items-center gap-5 w-full">
         {/* Header text */}
-        <div className="text-2xl">Promotion</div>
-
-        {/* Promotion Section */}
-        <div className="grid lg:grid-cols-4 md:grid-cols-2 grid-cols-1 w-full gap-5 auto-rows-fr">
-          {PromotionSection.map((item) => (
-            <div
-              key={item.index}
-              className="rounded-lg w-full h-full py-3 px-5 flex flex-col items-center gap-5 bg-surface2"
-            >
-              {/* Header */}
-              <div className="flex items-center gap-5">
-                {item.icon}
-                {item.text}
-              </div>
-
-              {/* Promotion details */}
-              <div className="flex flex-col items-start w-full gap-5 flex-1">
-                <span className="md:text-xl text-sm">Everything you get</span>
-
-                {item.withPromotion.map((promo) => (
-                  <div key={promo.id} className="text-sm">
-                    <div>
-                      {promo.id}. {promo.text}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              {/* Price */}
-              <div className="w-full mt-auto">
-                <div className="flex items-center justify-center w-full text-lg bg-surface p-2 rounded-lg cursor-pointer">
-                  {item.price}$ / m
-                </div>
-              </div>
-
-              {/* Exp */}
-              <div className="text-sm text-border-color2">{item.exp}</div>
-            </div>
-          ))}
+        <div className="text-2xl">
+          {step === "1" ? "Selected Listing" : "Promotion"}
         </div>
 
-        {/* Listings */}
-        <div></div>
+        {/* Promotion Section */}
+        {step === "1" ? (
+          <SecondSection
+            selectedListing={selectedListing}
+            setSelectedListing={setSelectedListing}
+            selectedPromotion={selectedPromotion}
+          />
+        ) : (
+          <FirstSection
+            selectedPromotion={selectedPromotion}
+            setSelectedPromotion={setSelectedPromotion}
+          />
+        )}
       </div>
     </div>
   );

@@ -9,6 +9,7 @@ import { join } from 'path';
 import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin/landingPage/default';
 import { Request, Response } from 'express';
 import { ListingModule } from './listing/listing.module';
+import { PromotionModule } from './promotion/promotion.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -31,6 +32,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
     AuthModule,
     ListingModule,
+    PromotionModule,
   ],
   controllers: [AppController],
   providers: [AppService],
