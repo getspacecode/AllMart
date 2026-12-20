@@ -69,10 +69,42 @@ export class DeleteListing {
     listingId: string;
 }
 
+export class DeleteAfter30Days {
+    listingId: string;
+}
+
+export class RestoreListing {
+    listingId: string;
+}
+
 export class AddPromotion {
     userId: string;
     listingId: string;
     type: string;
+}
+
+export class AddRating {
+    receivedId: string;
+    givenId: string;
+    listingId: string;
+    title: string;
+    description: string;
+    fullName: string;
+}
+
+export class DeleteRating {
+    receivedId: string;
+}
+
+export class AddSaved {
+    userId: string;
+    listingId: string;
+    fullName: string;
+}
+
+export class DeleteSaved {
+    userId: string;
+    listingId: string;
 }
 
 export class User {
@@ -102,6 +134,16 @@ export abstract class IQuery {
     abstract listings(): GetListing[] | Promise<GetListing[]>;
 
     abstract getPromotion(listingId: string): Nullable<GetPromotion> | Promise<Nullable<GetPromotion>>;
+
+    abstract getByReceivedId(receivedId: string): GetRating[] | Promise<GetRating[]>;
+
+    abstract getByGivenId(givenId: string): GetRating[] | Promise<GetRating[]>;
+
+    abstract getByListingId(listingId: string): GetRating[] | Promise<GetRating[]>;
+
+    abstract getSaved(listingId: string): GetSaved[] | Promise<GetSaved[]>;
+
+    abstract getSavedByUserId(userId: string): SavedListing[] | Promise<SavedListing[]>;
 }
 
 export abstract class IMutation {
@@ -123,7 +165,19 @@ export abstract class IMutation {
 
     abstract deleteListing(input: DeleteListing): GetListing | Promise<GetListing>;
 
+    abstract deleteAfter30Days(input: DeleteAfter30Days): GetListing | Promise<GetListing>;
+
+    abstract restoreListing(input: RestoreListing): GetListing | Promise<GetListing>;
+
     abstract addPromotion(input: AddPromotion): GetPromotion | Promise<GetPromotion>;
+
+    abstract addRating(input: AddRating): GetRating | Promise<GetRating>;
+
+    abstract deleteRating(input: DeleteRating): boolean | Promise<boolean>;
+
+    abstract addSaved(input: AddSaved): GetSaved | Promise<GetSaved>;
+
+    abstract deleteSaved(userId: string, listingId: string): boolean | Promise<boolean>;
 }
 
 export class GetListing {
@@ -149,6 +203,36 @@ export class GetPromotion {
     type: string;
     createdAt: DateTime;
     updatedAt: DateTime;
+}
+
+export class GetRating {
+    givenId: string;
+    receivedId: string;
+    listingId: string;
+    title: string;
+    description: string;
+    fullName: string;
+    createdAt: DateTime;
+}
+
+export class GetSaved {
+    savedId: string;
+    userId: string;
+    listingId: string;
+    fullName: string;
+}
+
+export class SavedListing {
+    savedId: string;
+    userId: string;
+    listingId: string;
+    fullName: string;
+    title: string;
+    description: string;
+    price: string;
+    category: string;
+    group: string;
+    images: string[];
 }
 
 export type DateTime = any;

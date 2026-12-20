@@ -1,6 +1,12 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { ListingService } from './listing.service';
-import { AddListing, DeleteListing, EditListing } from '../graphql';
+import {
+  AddListing,
+  DeleteAfter30Days,
+  DeleteListing,
+  EditListing,
+  RestoreListing,
+} from '../graphql';
 
 @Resolver()
 export class ListingResolver {
@@ -8,31 +14,41 @@ export class ListingResolver {
 
   @Query('listings')
   async listings() {
-    return this.list.GetListing();
+    return await this.list.GetListing();
   }
 
   @Query('myListings')
   async myListing(@Args('userId') userId: string) {
-    return this.list.MyListing(userId);
+    return await this.list.MyListing(userId);
   }
 
   @Query('listing')
   async listing(@Args('listingId') listingId: string) {
-    return this.list.getListingById(listingId);
+    return await this.list.getListingById(listingId);
   }
 
   @Mutation('addListing')
   async addListing(@Args('input') input: AddListing) {
-    return this.list.addListing(input);
+    return await this.list.addListing(input);
   }
 
   @Mutation('editListing')
   async editListing(@Args('input') input: EditListing) {
-    return this.list.editListing(input);
+    return await this.list.editListing(input);
   }
 
   @Mutation('deleteListing')
   async deleteListing(@Args('input') input: DeleteListing) {
-    return this.list.deleteListing(input.listingId);
+    return await this.list.deleteListing(input.listingId);
+  }
+
+  @Mutation('deleteAfter30Days')
+  async deleteAfter30Days(@Args('input') input: DeleteAfter30Days) {
+    return await this.list.deleteAfter30Days(input.listingId);
+  }
+
+  @Mutation('restoreListing')
+  async restoreListing(@Args('input') input: RestoreListing) {
+    return await this.list.restoreListing(input.listingId);
   }
 }

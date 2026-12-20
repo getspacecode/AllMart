@@ -8,14 +8,19 @@ import Image from "next/image";
 import { Copy3 } from "reicon-react";
 
 export function IsShared() {
-  const copyText = () => {
-    const url = window.location.href;
+  const getUrl = () => window.location.href;
 
-    navigator.clipboard.writeText(url);
+  const copyText = async () => {
+    try {
+      await navigator.clipboard.writeText(getUrl());
+    } catch (error) {
+      console.error("Failed to copy link:", error);
+    }
   };
 
   const shareToFacebook = () => {
-    const url = encodeURIComponent(window.location.href);
+    const url = encodeURIComponent(getUrl());
+
     window.open(
       `https://www.facebook.com/sharer/sharer.php?u=${url}`,
       "_blank",
@@ -24,7 +29,7 @@ export function IsShared() {
   };
 
   const shareToX = () => {
-    const url = encodeURIComponent(window.location.href);
+    const url = encodeURIComponent(getUrl());
     const text = encodeURIComponent("See the listing");
 
     window.open(
@@ -32,6 +37,18 @@ export function IsShared() {
       "_blank",
       "width=600,height=400",
     );
+  };
+
+  const shareToInstagram = async () => {
+    await copyText();
+
+    window.open("https://www.instagram.com/", "_blank");
+  };
+
+  const shareToTikTok = async () => {
+    await copyText();
+
+    window.open("https://www.tiktok.com/", "_blank");
   };
 
   const OptionsShare = [
@@ -43,11 +60,11 @@ export function IsShared() {
     },
     {
       index: 1,
-      text: "Share to instagram",
+      text: "Share to Instagram",
       icon: (
-        <Image src={InstagramIcon} alt="InstagramIcon" width={24} height={24} />
+        <Image src={InstagramIcon} alt="Instagram" width={24} height={24} />
       ),
-      onClick: copyText,
+      onClick: shareToInstagram,
     },
     {
       index: 2,
@@ -58,34 +75,33 @@ export function IsShared() {
     {
       index: 3,
       text: "Share to X",
-      icon: <Image src={XIcon} alt="XIcon" width={24} height={24} />,
+      icon: <Image src={XIcon} alt="X" width={24} height={24} />,
       onClick: shareToX,
     },
     {
       index: 4,
-      text: "Share to Tiktok",
+      text: "Share to TikTok",
       icon: <TikTokIcon />,
-      onClick: copyText,
+      onClick: shareToTikTok,
     },
   ];
 
   return (
     <div className="flex items-center justify-center w-full h-full">
       <div className="fixed inset-0 m-auto md:w-[50%] w-[80%] h-[50%] z-50 backdrop-blur-lg bg-surface2 border-4 border-border-color1 rounded-2xl p-5 flex flex-col gap-5 items-center">
-        {/* Header */}
         <div className="text-lg">Share listing everywhere</div>
 
-        {/* Options */}
         <div className="flex flex-col items-center justify-center w-full gap-5">
           {OptionsShare.map((item) => (
-            <div
+            <button
+              type="button"
               onClick={item.onClick}
               key={item.index}
               className="flex items-center justify-between w-full gap-5 bg-surface p-3 rounded-lg cursor-pointer"
             >
               <div>{item.text}</div>
               <div>{item.icon}</div>
-            </div>
+            </button>
           ))}
         </div>
       </div>

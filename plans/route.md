@@ -32,12 +32,9 @@
 
 /listing/searching/[search] -> Pregled oglasa po pretrazi
 
--- Cart --
-/cart -> Korpa
-/cart/payment/[userId] -> Placanje
-
 -- My app --
-/my-app -> Skidanje Allmart aplikacije
+
+#### /my-app -> Skidanje Allmart aplikacije
 
 -- Chat --
 /chats -> Pregled svih chatova
@@ -48,12 +45,15 @@
 #### /notification/notification-center -> Glavni meni za notifikacije iskljucivo za website
 
 -- Mart Boost --
-/boost/offer -> Pregled svih ponuda ( Social boost, Extra photos and video, Verified Badge )
-/boost/promotion -> Pregled svih ponuda ( Boost, Top, Homepage feature, Highlight )
-/boost/restore -> Pregled svih ponuda ( Restore, Extend, Auto-renew )
+
+#### /boost/promotion -> Pregled svih ponuda ( Boost, Top, Homepage feature, Highlight )
+
+#### /boost/restore -> Pregled svih ponuda ( Restore, Extend, Auto-renew )
 
 -- Rating --
-/rating/received -> Svi moji oglasi koji imaju recenzije
+
+#### /rating/received -> Svi moji oglasi koji imaju recenzije
+
 /rating/given Sve moje recenzije koje sam dao drugim oglasima
 
 -- Saved --

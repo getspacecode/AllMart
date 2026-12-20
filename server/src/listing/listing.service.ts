@@ -1,8 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { getListingById, getListings, MyListing } from './func/getListing';
 import { addListing, AddListingDTO } from './func/addListing';
-import { deleteListing } from './func/deleteListing';
+import { deleteAfter30Days, deleteListing } from './func/deleteListing';
 import { EditListing, EditListingDto } from './func/editListing';
+import { restoreListing } from './func/restoreListing';
 
 @Injectable()
 export class ListingService {
@@ -30,5 +31,13 @@ export class ListingService {
 
   async deleteListing(listingId: string) {
     return await deleteListing(listingId);
+  }
+
+  async deleteAfter30Days(listingId: string) {
+    return await deleteAfter30Days(listingId);
+  }
+
+  async restoreListing(listingId: string) {
+    return await restoreListing(listingId);
   }
 }

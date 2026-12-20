@@ -10,6 +10,8 @@ import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin
 import { Request, Response } from 'express';
 import { ListingModule } from './listing/listing.module';
 import { PromotionModule } from './promotion/promotion.module';
+import { RatingModule } from './rating/rating.module';
+import { SavedModule } from './saved/saved.module';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -33,6 +35,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     AuthModule,
     ListingModule,
     PromotionModule,
+    RatingModule,
+    SavedModule,
   ],
   controllers: [AppController],
   providers: [AppService],

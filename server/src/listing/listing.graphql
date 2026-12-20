@@ -45,6 +45,14 @@ input deleteListing {
   listingId: ID!
 }
 
+input deleteAfter30Days {
+  listingId: ID!
+}
+
+input restoreListing {
+  listingId: ID!
+}
+
 type Query {
   listing(listingId: ID!): getListing
   myListings(userId: ID!): [getListing!]!
@@ -55,4 +63,6 @@ type Mutation {
   addListing(input: addListing!): getListing!
   editListing(input: editListing!): getListing!
   deleteListing(input: deleteListing!): getListing!
+  deleteAfter30Days(input: deleteAfter30Days!): getListing!
+  restoreListing(input: restoreListing!): getListing!
 }

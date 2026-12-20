@@ -20,3 +20,6 @@ Uradio sve za listing edit, add, pregled lista samo fali delete listing to cu do
 
 -- 1.12 18:35 --
 Uradio sam settings stavio edit personal info, security info, notification Center, Notification Email i Push na mobilni broj i dodao sam notification center dodao sam da se cuva u local storage i doda sam da se posalje notifikacija kad neko doda oglas. Dodao sam loading kad se loguje ili pravi nalog a ne da stoji samo Signin jer ce ljudi misliti da ne radi hvala.
+
+-- 16.12 22:50 --
+Uradio sam Promotion page, takodje i restore page doradio sam nesto sitno fali jos rating page i to da funcionise kad kliknem na rating i tako to i onda da dalje odradim na Signin i Signup da malko sredim i odradim chat tj SockeIO da odradim da vidim to i posle toga da odradimo Admin Page...

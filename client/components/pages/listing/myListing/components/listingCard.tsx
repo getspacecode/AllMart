@@ -70,7 +70,13 @@ export function ListingCard({
   return (
     <div
       key={item.listingId}
-      className={`w-full h-max p-5 rounded-lg ${promotion?.type === "visibility" ? "bg-surface2" : promotion?.type === "featured" ? "bg-yellow" : promotion?.type === "premium" ? "bg-surface2" : "bg-surface2"} border border-border-color1 flex flex-col items-center gap-5 relative`}
+      className={`w-full min-w-0 h-max p-5 rounded-lg ${
+        promotion?.type === "visibility"
+          ? "bg-surface2"
+          : promotion?.type === "featured"
+            ? "bg-yellow"
+            : "bg-surface2"
+      } border border-border-color1 flex flex-col items-center gap-5 relative`}
     >
       {/* badges */}
       <div className="flex items-center gap-5">

@@ -92,11 +92,6 @@ export default function Navbar() {
             <ProfileCircle size={24} />
           </div>
 
-          {/* Cart */}
-          <div className="cursor-pointer">
-            <CartShopping size={24} />
-          </div>
-
           {/* Add Listing */}
           <div
             onClick={() => router.push("/listing/add-listing")}

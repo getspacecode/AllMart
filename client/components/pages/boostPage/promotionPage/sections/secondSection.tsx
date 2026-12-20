@@ -1,21 +1,29 @@
 "use client";
 
+import { AddPromotionReq } from "@/components/hooks/mutation/Promotion/addPromotion";
 import useMyListing from "@/components/hooks/query/useListing/query/useMyListing";
 import useUser from "@/components/hooks/query/useUser";
+import { CreateListingCard } from "@/components/lib/createListing/createListing";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 
 export function SecondSection({
   selectedListing,
   setSelectedListing,
   selectedPromotion,
+  setSelectedPromotion,
 }: {
   selectedListing: string | null;
   setSelectedListing: Dispatch<SetStateAction<string | null>>;
   selectedPromotion: string | null;
+  setSelectedPromotion: Dispatch<SetStateAction<string | null>>;
 }) {
+  const query = useQueryClient();
+
   const router = useRouter();
+  const [balance, setBalance] = useState(0);
 
   const { data: user, isLoading: isLoadingUser } = useUser();
 
@@ -23,12 +31,35 @@ export function SecondSection({
     user?.userId ?? "",
   );
 
+  const mutation = useMutation({
+    mutationFn: AddPromotionReq,
+    onSuccess: async () => {
+      await query.invalidateQueries({ queryKey: ["promotion"] });
+      setSelectedPromotion(null);
+      setSelectedListing(null);
+    },
+
+    onError: (err) => {
+      console.log(err);
+    },
+  });
+
+  async function AddPromotion() {
+    if (!user?.userId || !selectedListing || !selectedPromotion) return;
+
+    mutation.mutate({
+      userId: user.userId,
+      listingId: selectedListing,
+      type: selectedPromotion,
+    });
+  }
+
   return (
     <div className="w-full flex flex-col items-start gap-5">
       {/* Your balance */}
       <div className="bg-surface p-5 rounded-lg flex items-center gap-5">
         <div>Your balance: </div>
-        <div>50$</div>
+        <div>{balance}$</div>
       </div>
 
       {/* Listing */}
@@ -50,7 +81,7 @@ export function SecondSection({
               className="w-40 h-40 bg-surface2 animate-pulse rounded-xl shrink-0"
             />
           ))
-        ) : (
+        ) : (myList?.length ?? 0) > 0 ? (
           myList?.map((item) => (
             <div
               key={item.listingId}
@@ -88,6 +119,8 @@ export function SecondSection({
               </div>
             </div>
           ))
+        ) : (
+          <CreateListingCard />
         )}
       </div>
 

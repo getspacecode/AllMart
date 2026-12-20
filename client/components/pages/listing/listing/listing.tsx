@@ -18,16 +18,29 @@ import useUser from "@/components/hooks/query/useUser";
 import ReactMarkdown from "react-markdown";
 import { useState } from "react";
 import { IsShared } from "./components/isShare";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { AddRatingReq } from "@/components/hooks/mutation/Rating/addRating";
+import RatingModal from "./components/IsRating";
+import useGetByListingId from "@/components/hooks/query/useRating/useGetByListingId";
+import Carousel from "@/components/lib/Carousel/carousel";
+import { DeleteRatingReq } from "@/components/hooks/mutation/Rating/removeRating";
+import { useSaved } from "@/components/hooks/query/useSaved/useSaved";
+import { AddSavedReq } from "@/components/hooks/mutation/Saved/addSaved";
+import { DeleteSavedReq } from "@/components/hooks/mutation/Saved/deleteSaved";
 
 export function ListingPage() {
   const router = useRouter();
   const Param = useParams<{ id: string }>();
   const listingId = Param.id;
+  const queryClient = useQueryClient();
 
   const [isShare, setIsShare] = useState(false);
+  const [isRating, setIsRating] = useState(false);
 
   const { data: list, isLoading: isLoadingList } = useListingById(listingId);
   const { data: user } = useUser();
+  const { data: rating } = useGetByListingId(listingId);
+  const { data: saved } = useSaved(list?.listingId ?? "");
 
   const formatPrice = (price?: string | number | null) => {
     if (price === undefined || price === null) return "";
@@ -63,9 +76,83 @@ export function ListingPage() {
   const isOwner =
     !!user?.userId && !!list?.userId && user.userId === list.userId;
 
+  const hasLiked = (rating ?? []).some((item) => item.givenId === user?.userId);
+  const hasSaved = (saved ?? []).some(
+    (item) => item.listingId === list?.listingId,
+  );
+
+  const handleLike = async () => {
+    if (!user?.userId || !list?.listingId) return;
+
+    try {
+      if (hasLiked) {
+        await DeleteRatingReq({
+          receivedId: user.userId,
+        });
+      } else {
+        setIsRating(true);
+        return;
+      }
+
+      await queryClient.invalidateQueries({
+        queryKey: ["getByListingId"],
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const handleSaved = async () => {
+    if (!user?.userId || !list?.listingId) return;
+
+    try {
+      if (hasSaved) {
+        await DeleteSavedReq({
+          userId: user.userId,
+          listingId: list.listingId,
+        });
+      } else {
+        await AddSavedReq({
+          userId: user.userId,
+          listingId: list.listingId,
+          fullName: list.fullName,
+        });
+      }
+
+      await queryClient.invalidateQueries({
+        queryKey: ["saved"],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ["savedByUserId"],
+      });
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   const socialBtn = [
-    { index: 1, icon: <Like2 size={24} /> },
-    { index: 2, icon: <Bookmark size={24} /> },
+    {
+      index: 1,
+      icon: (
+        <Like2
+          size={24}
+          fill={hasLiked ? "currentColor" : "none"}
+          className={hasLiked ? "text-blue-500" : "text-white"}
+        />
+      ),
+      onClick: handleLike,
+    },
+    {
+      index: 2,
+      icon: (
+        <Bookmark
+          size={24}
+          fill={hasSaved ? "currentColor" : "none"}
+          className={hasSaved ? "text-blue-500" : "text-white"}
+        />
+      ),
+      onClick: handleSaved,
+    },
     {
       index: 3,
       icon: <ForwardRight size={24} />,
@@ -282,7 +369,42 @@ export function ListingPage() {
           )}
         </>
 
+        {/* Rating */}
+        <div className="flex items-center justify-center lg:w-[80%] md:w-[90%] w-full">
+          <Carousel
+            items={(Array.isArray(rating) ? rating : []).map((item) => (
+              <div
+                key={`${item.givenId}-${item.listingId}`}
+                className="bg-surface2 rounded-lg p-5 w-full min-h-35 flex flex-col gap-3"
+              >
+                {/* User */}
+                <div className="flex items-center gap-5">
+                  <div className="w-12 h-12 rounded-full bg-surface3 flex items-center justify-center p-3 border border-border-color1">
+                    <User size={24} />
+                  </div>
+                  <div>{item.fullName}</div>
+                </div>
+
+                {/* title */}
+                <p className="text-lg">{item.title}</p>
+
+                {/* Description */}
+                <p>{item.description}</p>
+              </div>
+            ))}
+          />
+        </div>
+
         {isShare && <IsShared />}
+        {isRating && (
+          <RatingModal
+            isOpen={isRating}
+            onClose={() => setIsRating(false)}
+            receivedId={user?.userId ?? ""}
+            givenId={list?.userId ?? ""}
+            listingId={list?.listingId ?? ""}
+          />
+        )}
       </div>
     </div>
   );

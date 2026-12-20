@@ -1,0 +1,35 @@
+scalar DateTime
+
+type GetRating {
+  givenId: ID!
+  receivedId: ID!
+  listingId: ID!
+  title: String!
+  description: String!
+  fullName: String!
+  createdAt: DateTime!
+}
+
+input AddRating {
+  receivedId: ID!
+  givenId: ID!
+  listingId: ID!
+  title: String!
+  description: String!
+  fullName: String!
+}
+
+input DeleteRating {
+  receivedId: ID!
+}
+
+type Query {
+  getByReceivedId(receivedId: ID!): [GetRating!]!
+  getByGivenId(givenId: ID!): [GetRating!]!
+  getByListingId(listingId: ID!): [GetRating!]!
+}
+
+type Mutation {
+  addRating(input: AddRating!): GetRating!
+  deleteRating(input: DeleteRating!): Boolean!
+}

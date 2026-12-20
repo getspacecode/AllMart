@@ -1,0 +1,42 @@
+scalar Date
+
+type GetSaved {
+  savedId: ID!
+  userId: ID!
+  listingId: ID!
+  fullName: String!
+}
+
+type SavedListing {
+  savedId: ID!
+  userId: ID!
+  listingId: ID!
+  fullName: String!
+  title: String!
+  description: String!
+  price: String!
+  category: String!
+  group: String!
+  images: [String!]!
+}
+
+input AddSaved {
+  userId: ID!
+  listingId: ID!
+  fullName: String!
+}
+
+input DeleteSaved {
+  userId: ID!
+  listingId: ID!
+}
+
+type Query {
+  getSaved(listingId: ID!): [GetSaved!]!
+  getSavedByUserId(userId: ID!): [SavedListing!]!
+}
+
+type Mutation {
+  addSaved(input: AddSaved!): GetSaved!
+  deleteSaved(userId: ID!, listingId: ID!): Boolean!
+}
