@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import { GetPromotion } from './func/getPromotion';
+import { getActivePromotions, GetPromotion } from './func/getPromotion';
 import { AddPromotion, PromotionDto } from './func/addPromotion';
 
 @Injectable()
@@ -8,6 +8,10 @@ export class PromotionService {
 
   async GetPromotion(listingId: string) {
     return await GetPromotion(listingId);
+  }
+
+  async GetActivepromotion(userId: string) {
+    return await getActivePromotions(userId);
   }
 
   async AddPromotion(input: PromotionDto) {

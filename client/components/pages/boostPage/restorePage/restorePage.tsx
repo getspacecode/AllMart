@@ -138,10 +138,14 @@ export function RestorePage() {
         </div>
 
         {/* Restore Button */}
-        {(myList?.length ?? 0) < 0 && (
+        {(myList?.length ?? 0) > 0 && (
           <div
             onClick={RestoreListing}
-            className={`lg:w-[50%] md:w-[80%] w-full h-12 rounded-lg bg-surface2 border border-border-color1 ${!selectedRestore ? "cursor-not-allowed" : "cursor-pointer pointer-events-auto"} flex items-center justify-center`}
+            className={`lg:w-[50%] md:w-[80%] w-full h-12 rounded-lg bg-surface2 border border-border-color1 ${
+              !selectedRestore || mutation.isPending
+                ? "cursor-not-allowed opacity-50"
+                : "cursor-pointer"
+            } flex items-center justify-center`}
           >
             {mutation.isPending ? "Restoring..." : "Restore"}
           </div>

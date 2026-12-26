@@ -1,4 +1,11 @@
-import { pgTable, uuid, text, timestamp, boolean } from 'drizzle-orm/pg-core';
+import {
+  pgTable,
+  uuid,
+  text,
+  timestamp,
+  boolean,
+  integer,
+} from 'drizzle-orm/pg-core';
 
 export const Users = pgTable('users', {
   id: uuid('id').notNull().defaultRandom(),
@@ -37,6 +44,12 @@ export const Promotion = pgTable('promotion', {
   userId: uuid('user_id').notNull(),
   listingId: uuid('listing_id').notNull().primaryKey(),
   type: text('type').notNull(),
+  startAt: timestamp('start_at').notNull().defaultNow(),
+  expiresAt: timestamp('expires_at'),
+  autoRenew: boolean('auto_renew').notNull().default(false),
+  renewalIntervalDays: integer('renewal_interval_days'),
+  nextrenewal: timestamp('next_renewal'),
+  status: text('status').notNull().default('pending'),
   createdAt: timestamp('created_at').notNull().defaultNow(),
   updatedAt: timestamp('updated_at').notNull().defaultNow(),
 });

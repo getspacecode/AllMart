@@ -11,6 +11,11 @@ export class PromotionResolve {
     return await this.promotion.GetPromotion(listingId);
   }
 
+  @Query('activePromotions')
+  async activePromotions(@Args('userId') userId: string) {
+    return await this.promotion.GetActivepromotion(userId);
+  }
+
   @Mutation('addPromotion')
   async addPromotion(@Args('input') input: AddPromotion) {
     return await this.promotion.AddPromotion(input);

@@ -38,3 +38,34 @@ export default function usePromotion(listingId: string) {
     enabled: !!listingId,
   });
 }
+
+// Sve aktivne promocije korisnika (za SecondSection)
+export type ActivePromotion = {
+  listingId: string;
+  type: string;
+  expiresAt: string;
+};
+
+const ACTIVE_PROMOTIONS_QUERY = `
+  query ActivePromotions($userId: ID!) {
+    activePromotions(userId: $userId) {
+      listingId
+      type
+      expiresAt
+    }
+  }
+`;
+
+export function useActivePromotions(userId: string) {
+  return useQuery({
+    queryKey: ["promotion", "active", userId],
+    queryFn: async () => {
+      const data = await gql<{ activePromotions: ActivePromotion[] }>(
+        ACTIVE_PROMOTIONS_QUERY,
+        { userId },
+      );
+      return data.activePromotions;
+    },
+    enabled: !!userId,
+  });
+}

@@ -81,6 +81,10 @@ export class AddPromotion {
     userId: string;
     listingId: string;
     type: string;
+    expiresAt: string;
+    renewalIntervalDays: string;
+    status: string;
+    nestrenewal: string;
 }
 
 export class AddRating {
@@ -201,6 +205,10 @@ export class GetPromotion {
     userId: string;
     listingId: string;
     type: string;
+    expiresAt: string;
+    renewalIntervalDays: string;
+    status: string;
+    nestrenewal: string;
     createdAt: DateTime;
     updatedAt: DateTime;
 }

@@ -4,6 +4,10 @@ type GetPromotion {
   userId: ID!
   listingId: ID!
   type: String!
+  expiresAt: String!
+  renewalIntervalDays: String!
+  status: String!
+  nestrenewal: String!
   createdAt: DateTime!
   updatedAt: DateTime!
 }
@@ -12,11 +16,16 @@ input AddPromotion {
   userId: ID!
   listingId: ID!
   type: String!
+  expiresAt: String!
+  renewalIntervalDays: String!
+  status: String!
+  nestrenewal: String!
 }
 
 type Query {
   getPromotion(listingId: ID!): GetPromotion
-} 
+  activePromotions(userId: ID!): [GetPromotion!]!
+}
 
 type Mutation {
   addPromotion(input: AddPromotion!): GetPromotion!
