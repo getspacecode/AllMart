@@ -73,7 +73,7 @@ export function RestorePage() {
     if (!selectedRestore) return;
 
     mutation.mutate({
-      listingId: selectedRestore ?? "",
+      lisingId: selectedRestore ?? "",
     });
   }
 
