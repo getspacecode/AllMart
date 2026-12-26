@@ -86,11 +86,13 @@ export function SavedPage() {
                 <p className="text-lg">{formatPrice(item.price)}</p>
 
                 {/* Bookmark */}
-                <Bookmark
-                  size={24}
-                  className="text-blue"
+                <button
+                  type="button"
                   onClick={(e) => deleteSaved(e, item.userId, item.listingId)}
-                />
+                  className="text-blue cursor-pointer"
+                >
+                  <Bookmark size={24} />
+                </button>
               </div>
             ))}
           </div>
